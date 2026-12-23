@@ -6,9 +6,7 @@
 
 ## Vision & Goals
 
-- **Ambitious & Practical**: Move beyond the classic Pong to build the real software foundation of a multi-sensory immersion project, designed to eventually integrate with external hardware (haptic controllers, vibrating cushions, smart lighting, and custom devices).
-- **42 Curriculum Compliant (v21.2)**: Natively satisfies all core requirements (real-time multi-user features, security, Docker/HTTPS) while targeting **15 module points** (14 required) without unnecessary complexity.
-- **Scope**: Full delivery in **8 to 10 weeks** with a team of **4 to 5 people**.
+- **Ambitious & Practical**: build the real software foundation of a multi-sensory immersion project, designed to eventually integrate with external hardware (haptic controllers, vibrating cushions, smart lighting, and custom devices).
 
 ---
 
