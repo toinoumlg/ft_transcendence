@@ -19,34 +19,35 @@ declare module "@fastify/jwt" {
 
 export const AUTH_COOKIE_NAME = "access_token";
 
-export default fp(async function authPlugins(
-  app: FastifyInstance,
-): Promise<void> {
-  await app.register(cookie, {
-    parseOptions: {},
-  } satisfies FastifyCookieOptions);
+export default fp(
+  async function authPlugin(app: FastifyInstance): Promise<void> {
+    await app.register(cookie, {
+      parseOptions: {},
+    } satisfies FastifyCookieOptions);
 
-  const jwtSecret = process.env.JWT_SECRET;
-  if (!jwtSecret) {
-    throw new Error("Missing JWT_SECRET environment variable.");
-  }
-  await app.register(jwt, {
-    secret: jwtSecret,
-    cookie: { cookieName: AUTH_COOKIE_NAME, signed: false },
-    sign: { expiresIn: "15m" },
-  });
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      throw new Error("Missing JWT_SECRET environment variable.");
+    }
+    await app.register(jwt, {
+      secret: jwtSecret,
+      cookie: { cookieName: AUTH_COOKIE_NAME, signed: false },
+      sign: { expiresIn: "15m" },
+    });
 
-  app.decorate(
-    "authenticate",
-    async (request: FastifyRequest, reply: FastifyReply) => {
-      try {
-        await request.jwtVerify({ onlyCookie: true });
-      } catch {
-        return reply.code(401).send({ message: "Unauthorized" });
-      }
-    },
-  );
-});
+    app.decorate(
+      "authenticate",
+      async (request: FastifyRequest, reply: FastifyReply) => {
+        try {
+          await request.jwtVerify({ onlyCookie: true });
+        } catch {
+          return reply.code(401).send({ message: "Unauthorized" });
+        }
+      },
+    );
+  },
+  { name: "auth-plugin" },
+);
 
 export function setAuthCookie(reply: FastifyReply, token: string): void {
   reply.setCookie(AUTH_COOKIE_NAME, token, {
@@ -59,5 +60,10 @@ export function setAuthCookie(reply: FastifyReply, token: string): void {
 }
 
 export function clearAuthCookie(reply: FastifyReply): void {
-  reply.clearCookie(AUTH_COOKIE_NAME, { path: "/" });
+  reply.clearCookie(AUTH_COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  });
 }
