@@ -5,7 +5,12 @@ import { useSearchParams } from "react-router";
 import { AuthLayout } from "../features/auth/components/AuthLayout";
 import { OAuthButtons } from "../features/auth/components/OAuthButtons";
 import { useAuth } from "../features/auth/hooks/useAuth";
-import { AuthApiError, type OAuthProvider } from "../features/auth/types";
+import {
+  AuthApiError,
+  loginSchema,
+  type OAuthProvider,
+  zodToFieldErrors
+} from "@ft_transcendence/shared";
 
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   access_denied: "Sign-in was cancelled before authorization completed.",
@@ -38,14 +43,10 @@ export default function LoginPage() {
     },
     validateInputOnBlur: true,
     clearInputErrorOnChange: true,
-    validate: {
-      identifier: (value) =>
-        value.trim().length === 0
-          ? "Please enter your email or username."
-          : null,
-      password: (value) =>
-        value.length === 0 ? "Please enter your password." : null,
-    },
+    validate: (values) => {
+      const result = loginSchema.safeParse(values);
+      return result.success ? {} : zodToFieldErrors(result.error);
+    }
   });
 
   function focusFirstInvalid(errors: Record<string, unknown>) {

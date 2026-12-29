@@ -4,7 +4,7 @@ import type {
   OAuthProvider,
   RegisterPayload,
   User,
-} from "../types";
+} from "@ft_transcendence/shared";
 
 export interface AuthContextValue {
   user: User | null;

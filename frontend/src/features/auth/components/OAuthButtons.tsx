@@ -1,5 +1,5 @@
 import { Button, Stack } from "@mantine/core";
-import type { OAuthProvider } from "../types";
+import type { OAuthProvider } from "@ft_transcendence/shared";
 
 interface OAuthButtonsProps {
   loadingProvider: OAuthProvider | null;

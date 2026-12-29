@@ -4,19 +4,7 @@ import { useState } from "react";
 import { AuthLayout } from "../features/auth/components/AuthLayout";
 import { OAuthButtons } from "../features/auth/components/OAuthButtons";
 import { useAuth } from "../features/auth/hooks/useAuth";
-import { AuthApiError, type OAuthProvider } from "../features/auth/types";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validatePassword(value: string): string | null {
-  if (value.length < 8) {
-    return "Password must be at least 8 characters long.";
-  }
-  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value)) {
-    return "Include at least one uppercase letter, one lowercase letter, and one number.";
-  }
-  return null;
-}
+import {AuthApiError, type OAuthProvider, registerSchema, zodToFieldErrors} from "@ft_transcendence/shared";
 
 export default function RegisterPage() {
   const { register, loginWithOAuth } = useAuth();
@@ -33,23 +21,11 @@ export default function RegisterPage() {
     },
     validateInputOnBlur: true,
     clearInputErrorOnChange: true,
-    validate: {
-      nickname: (value) => {
-        const trimmed = value.trim();
-        if (trimmed.length < 2) {
-          return "Nickname must be at least 2 characters.";
-        }
-        if (trimmed.length > 32) {
-          return "Nickname must be 32 characters or fewer.";
-        }
-        return null;
-      },
-      email: (value) =>
-        EMAIL_PATTERN.test(value.trim())
-          ? null
-          : "Enter a valid email address (e.g. you@example.com).",
-      password: validatePassword,
-    },
+    validate: (values) => {
+      const result = registerSchema.safeParse(values);
+      return result.success ? {} : zodToFieldErrors(result.error);
+    }
+    ,
   });
 
   function focusFirstInvalid(errors: Record<string, unknown>) {

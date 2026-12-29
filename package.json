@@ -1,0 +1,22 @@
+{
+  "name": "ft_transcendence",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @ft_transcendence/shared build && pnpm --parallel --stream -r dev",
+    "dev:shared": "pnpm --filter @ft_transcendence/shared dev",
+    "dev:frontend": "pnpm --filter @ft_transcendence/frontend dev",
+    "dev:backend": "pnpm --filter @ft_transcendence/backend dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r clean"
+  }
+}
