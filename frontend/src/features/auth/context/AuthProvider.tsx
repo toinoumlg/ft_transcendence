@@ -5,7 +5,7 @@ import type {
   OAuthProvider,
   RegisterPayload,
   User,
-} from "../types";
+} from "@ft_transcendence/shared";
 import { AuthContext } from "./authContext";
 
 interface AuthProviderProps {

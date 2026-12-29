@@ -1,15 +1,10 @@
-export interface PublicUser {
-  id: string;
-  nickname: string;
-  email: string;
-  provider: "local" | "42" | "github" | "google";
-}
+import {type User} from "@ft_transcendence/shared";
 
-export interface StoredUser extends PublicUser {
+export interface StoredUser extends User {
   passwordHash: string;
 }
 
-export function toPublicUser(user: StoredUser): PublicUser {
+export function toPublicUser(user: StoredUser): User {
   const { passwordHash: _, ...publicUser } = user;
   return publicUser;
 }

@@ -4,7 +4,7 @@ import {
   type OAuthProvider,
   type RegisterPayload,
   type User,
-} from "../types";
+} from "@ft_transcendence/shared";
 
 export const IS_MOCK_AUTH = import.meta.env.VITE_USE_MOCK_AUTH === "true";
 
@@ -63,7 +63,7 @@ function stripPassword(user: MockStoredUser): User {
     id: user.id,
     nickname: user.nickname,
     email: user.email,
-    avatarUrl: user.avatarUrl ?? null,
+    // avatarUrl: user.avatarUrl ?? null,
     provider: user.provider,
   };
 }

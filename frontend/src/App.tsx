@@ -1,5 +1,5 @@
 import {
-  Avatar,
+  // Avatar,
   Badge,
   Button,
   Center,
@@ -34,9 +34,9 @@ function App() {
           <Stack gap="lg">
             <Group justify="space-between" align="flex-start" wrap="wrap">
               <Group gap="md">
-                <Avatar color="violet" radius="xl" size="lg" src={user?.avatarUrl}>
-                  {user?.nickname.slice(0, 2).toUpperCase()}
-                </Avatar>
+                {/*<Avatar color="violet" radius="xl" size="lg" src={user?.avatarUrl}>*/}
+                {/*  {user?.nickname.slice(0, 2).toUpperCase()}*/}
+                {/*</Avatar>*/}
                 <div>
                   <Group gap="xs">
                     <Title order={1} size="h3">

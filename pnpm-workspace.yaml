@@ -1,0 +1,14 @@
+packages:
+  - 'shared'
+  - 'backend'
+  - 'frontend'
+
+catalog:
+    typescript: "~7.1.2"
+    "@types/node": "^26.6.12"
+    zod: "^4.6.7"
+    oxlint: "^1.98.0"
+
+allowBuilds:
+  argon2: true
+  esbuild: true
