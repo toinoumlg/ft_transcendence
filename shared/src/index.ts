@@ -2,6 +2,7 @@ import * as z from "zod";
 
 export * from "./auth.js";
 export * from "./user.js";
+export * from "./ai.js";
 
 export function zodToFieldErrors(error: z.ZodError): Record<string, string> {
     const dict: Record<string, string> = {};
